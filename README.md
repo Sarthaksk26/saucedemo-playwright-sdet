@@ -1,5 +1,7 @@
 # Playwright SDET Automation Framework
 
+[![Playwright Tests](https://github.com/Sarthaksk26/saucedemo-playwright-sdet/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/Sarthaksk26/saucedemo-playwright-sdet/actions/workflows/playwright.yml)
+
 A portfolio-grade test automation framework demonstrating modern testing practices using Playwright and TypeScript. This repository is a job-ready demonstration project covering UI automation, REST API testing, Page Object Model (POM), component-based architecture, and CI/CD integration.
 
 ## What This Project Demonstrates
