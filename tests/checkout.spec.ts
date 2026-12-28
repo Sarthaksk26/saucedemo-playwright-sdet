@@ -63,7 +63,7 @@ test.describe("Checkout", () => {
       "Thank you for your order!",
     );
   });
-
+ 
   // ─── NEGATIVE: First name is required ───────────────────────────────────────
   //
   // NEGATIVE THINKING: We deliberately give the system invalid/incomplete

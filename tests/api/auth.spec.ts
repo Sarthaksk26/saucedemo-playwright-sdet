@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// Authentication lives in its own file — not in products.spec.ts.
+// Authentication lives in its own file ï¿½ not in products.spec.ts.
 //
 // Why separate files?
 // In a real API, authentication is its own resource boundary (/auth/*).
@@ -14,17 +14,17 @@ import { test, expect } from "@playwright/test";
 const BASE_URL = "https://dummyjson.com";
 
 test.describe("DummyJSON Auth API", () => {
-  test("DUMMYJSON-008 — POST /auth/login with valid credentials returns an access token", async ({
+  test("DUMMYJSON-008 ï¿½ POST /auth/login with valid credentials returns an access token", async ({
     request,
   }) => {
     // Authentication flow at the API layer:
-    //   Step 1 — POST credentials to /auth/login ? server returns a token
-    //   Step 2 — Include that token in subsequent requests as a Bearer token
+    //   Step 1 ï¿½ POST credentials to /auth/login ? server returns a token
+    //   Step 2 ï¿½ Include that token in subsequent requests as a Bearer token
     //
     // This test covers Step 1. Step 2 (authenticated requests) is demonstrated below.
     //
     // DummyJSON provides a built-in test user: username "emilys", password "emilyspass".
-    // No signup or API key required — this is intentional for learning projects.
+    // No signup or API key required ï¿½ this is intentional for learning projects.
     const response = await request.post(`${BASE_URL}/auth/login`, {
       data: {
         username: "emilys",
@@ -42,30 +42,30 @@ test.describe("DummyJSON Auth API", () => {
     // - It is a string (the correct type for a JWT or opaque token)
     // - It has meaningful length (a real token is never an empty string)
     //
-    // We do NOT assert the exact token value — tokens are cryptographically generated
+    // We do NOT assert the exact token value ï¿½ tokens are cryptographically generated
     // and change on every login. Asserting "token === 'abc123'" would be a brittle test.
     expect(body.accessToken).toBeDefined();
     expect(typeof body.accessToken).toBe("string");
     expect(body.accessToken.length).toBeGreaterThan(0);
 
     // The server also echoes back user identity fields.
-    // Assert the username matches what we submitted — a basic integrity check.
+    // Assert the username matches what we submitted ï¿½ a basic integrity check.
     expect(body.username).toBe("emilys");
     expect(body.email).toEqual(expect.any(String));
   });
 
-  test("DUMMYJSON-009 — authenticated GET /auth/me returns the current user profile", async ({
+  test("DUMMYJSON-009 ï¿½ authenticated GET /auth/me returns the current user profile", async ({
     request,
   }) => {
     // This test demonstrates Step 2 of the auth flow: using the token from Step 1.
     //
     // Pattern: login first to obtain a token, then use that token in the next request.
-    // This is the foundation of *stateful* API test sequences — the output of one
+    // This is the foundation of *stateful* API test sequences ï¿½ the output of one
     // request becomes the input of the next.
     //
     // Note: we are calling TWO endpoints in one test because the second request is
     // *meaningless without the first*. They represent a single logical user journey:
-    // "log in, then read my own profile." This is not test coupling — it is a workflow.
+    // "log in, then read my own profile." This is not test coupling ï¿½ it is a workflow.
 
     // --- Step 1: obtain the access token ---
     const loginResponse = await request.post(`${BASE_URL}/auth/login`, {
@@ -80,14 +80,14 @@ test.describe("DummyJSON Auth API", () => {
     const token = loginBody.accessToken as string;
 
     // Verify the token exists before we attempt to use it.
-    // If this fails, the subsequent authenticated request would also fail —
+    // If this fails, the subsequent authenticated request would also fail ï¿½
     // but for a different reason. Failing early gives a clearer error message.
     expect(token).toBeDefined();
     expect(token.length).toBeGreaterThan(0);
 
     // --- Step 2: call an authenticated endpoint using the token ---
     // The Authorization header carries the token using the "Bearer" scheme.
-    // Format is always: "Bearer <token>" — with exactly one space.
+    // Format is always: "Bearer <token>" ï¿½ with exactly one space.
     // The server validates this header and returns the profile for the token owner.
     const meResponse = await request.get(`${BASE_URL}/auth/me`, {
       headers: {
@@ -107,3 +107,15 @@ test.describe("DummyJSON Auth API", () => {
     expect(meBody.id).toBeGreaterThan(0);
   });
 });
+
+ test.only("DUMMYJSON-009  Without Authorization Header GET /auth/me returns 401", async ({
+    request,
+  }) => {
+
+    const response =  await request.get(`${BASE_URL}/auth/me`, {
+      headers : { Authorization : `Bearer Invalid String token`}
+    });
+    expect(response.status()).toBe(401);
+    expect(response.ok()).toBe(false);
+
+  })
