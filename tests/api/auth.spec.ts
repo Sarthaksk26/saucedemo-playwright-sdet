@@ -108,7 +108,7 @@ test.describe("DummyJSON Auth API", () => {
   });
 });
 
- test.only("DUMMYJSON-009  Without Authorization Header GET /auth/me returns 401", async ({
+ test("DUMMYJSON-010  Without Authorization Header GET /auth/me returns 401", async ({
     request,
   }) => {
 
