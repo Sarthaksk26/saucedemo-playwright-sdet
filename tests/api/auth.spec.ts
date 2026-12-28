@@ -108,14 +108,22 @@ test.describe("DummyJSON Auth API", () => {
   });
 });
 
- test("DUMMYJSON-010  Without Authorization Header GET /auth/me returns 401", async ({
-    request,
-  }) => {
+ test("DUMMYJSON-010 — GET /auth/me with invalid Bearer token returns 401", async ({
+  request,
+}) => {
+  const response = await request.get(`${BASE_URL}/auth/me`, {
+    headers: { Authorization: "Bearer invalid-token" },
+  });
 
-    const response =  await request.get(`${BASE_URL}/auth/me`, {
-      headers : { Authorization : `Bearer Invalid String token`}
-    });
-    expect(response.status()).toBe(401);
-    expect(response.ok()).toBe(false);
+  expect(response.status()).toBe(401);
+  expect(response.ok()).toBe(false);
+});
 
-  })
+test("DUMMYJSON-011 — GET /auth/me without Authorization header returns 401", async ({
+  request,
+}) => {
+  const response = await request.get(`${BASE_URL}/auth/me`);
+
+  expect(response.status()).toBe(401);
+  expect(response.ok()).toBe(false);
+});
