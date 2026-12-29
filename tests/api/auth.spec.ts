@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { assert } from "console";
 
 // Authentication lives in its own file � not in products.spec.ts.
 //
@@ -125,5 +126,21 @@ test("DUMMYJSON-011 — GET /auth/me without Authorization header returns 401", 
   const response = await request.get(`${BASE_URL}/auth/me`);
 
   expect(response.status()).toBe(401);
+  expect(response.ok()).toBe(false);
+});
+
+test("DUMMYJSON-012 — Post /auth/login with wrong password returns 400", async ({
+  request,
+}) => {
+  const response = await request.post( `${BASE_URL}/auth/login`, {
+    data:{
+      data: {
+        username: "emilys",
+        password: "wrong password",
+      },
+    }
+  });
+
+  expect(response.status()).toBe(400);
   expect(response.ok()).toBe(false);
 });
